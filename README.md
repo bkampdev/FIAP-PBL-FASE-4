@@ -1,31 +1,30 @@
-# SIGIC — Aurora Siger
+# SIGIC · Aurora Siger
 
-Projeto didático do Grupo 34 para representar a distribuição de energia da colônia. Os valores são sintéticos. O grafo usa distância em km; a simulação usa energia em kWh por intervalo. A rota mais curta não é necessariamente a solução de menor perda energética.
+Sistema Inteligente de Gerenciamento da Infraestrutura da Colônia, desenvolvido pelo Grupo 34 para a Fase 4 da FIAP. A rede usa dados sintéticos de oito módulos. As conexões têm pesos em quilômetros. A simulação trabalha com energia em kWh por intervalo.
 
-## Estado deste draft
+## Executar
 
-O menu depende de `dados`, `exploracao`, `rotas` e `cenarios` em `arquivos_auxiliares/`. Até integrar as frentes, `python3 codigo_fonte.py` informa a ausência dos módulos e não executa o sistema. Os testes do menu usam fixtures e não demonstram os cálculos reais. Veja [contratos](docs/contratos.md).
-
-Com os módulos integrados, execute com Python 3.11 e biblioteca padrão:
+Use Python 3.11 ou superior. O sistema usa a biblioteca padrão.
 
 ```sh
 python3 codigo_fonte.py
 python3 -m unittest discover -s tests -v
 ```
 
-Escolha `1` para rede e matriz, `2` para metadados, `3` para buscas e conexões críticas, `4` para Dijkstra e `5` para cenário. Os IDs aparecem na rede; `0` volta nos campos de módulo e sai no menu principal. Em cenários, use `nominal`, `falha` ou `escassez`.
+| Opção | Função |
+| --- | --- |
+| 1 | Mostrar a rede e a matriz de adjacência. |
+| 2 | Consultar os dados de um módulo pelo ID. |
+| 3 | Executar BFS e DFS e localizar conexões críticas em relação ao armazenamento. |
+| 4 | Calcular a rota mínima entre dois módulos com Dijkstra. |
+| 5 | Simular `nominal`, `falha` ou `escassez`. |
+| 0 | Voltar da seleção de um módulo ou sair no menu principal. |
 
-Exemplo observado **nos testes com fixtures**, não na rede final:
+## Exemplos verificados
 
-```text
-Opção: x
-Opção inválida. Escolha uma opção do menu.
-```
+- Na opção 4, `armazenamento` → `medico` passa por `controle` e mede **3 km**.
+- Na opção 5, `falha` remove a ligação `controle–medico` na cópia do cenário. A nova rota passa por `habitat` e mede **5 km**.
+- Em `escassez`, há **40 kWh** disponíveis para **80 kWh** de demanda. A produção de oxigênio fica sem cobertura energética e gera alerta crítico.
+- Na opção 3, a conexão `controle–oxigenio` aparece entre as que podem isolar um módulo essencial.
 
-Também foi testada uma composição temporária dos heads de dados `3cd5064`, exploração `90f5548` e rotas `779f130`, com substituto temporário que impede simular. Nela, a consulta de `medico` mostrou `Suporte médico` e prioridade `1`; a opção 4 retornou:
-
-```text
-Rota: armazenamento -> controle -> medico | distância: 3 km
-```
-
-A opção 3 mostrou `controle — oxigenio: oxigenio (essencial)`. Essa verificação parcial não inclui a implementação real de cenários nem confirma a entrega integrada.
+A [modelagem](docs/energia.md) explica a minimização de perdas em duas rotas. O [mapa em PDF](rede_colonia.pdf) e os [cenários](docs/cenarios.md) descrevem a mesma topologia que o menu. Veja [contratos](docs/contratos.md) para as interfaces em Python.
