@@ -1,5 +1,6 @@
 # Roteiro e Plano de Direção — Vídeo SIGIC (Aurora Siger)
 
+- **Sistema:** Sistema Inteligente de Gerenciamento da Infraestrutura da Colônia (**SIGIC**)
 - **Projeto:** FIAP PBL — Fase 4 — Grupo 34 (*Capítulo 1: A Aurora Sustenta a Energia que Mantém a Colônia Viva*)
 - **Issue de produção:** `#11` (edição em HyperFrames) · **Publicação:** `#9` (YouTube **Não listado** e `link_video.txt` para `#10`)
 - **Apresentação (gravação):** Guilherme (`bkampdev`)
@@ -15,14 +16,14 @@
 
 | Bloco | Tema | Tempo | Duração | Palavras | O que cobre (Critérios `#9` e `#11`) |
 | --- | --- | --- | --- | --- | --- |
-| **01** | Abertura & Infraestrutura da Aurora Siger | 0:00–0:35 | 35 s | ~79 | Contexto da colônia, papel do SIGIC (smart grid) e os 8 módulos fixos |
+| **01** | Abertura & Infraestrutura da Aurora Siger | 0:00–0:35 | 35 s | ~82 | Contexto da colônia, papel do SIGIC (smart grid) e os 8 módulos fixos |
 | **02** | Estruturas de Dados & Modelagem do Grafo | 0:35–1:15 | 40 s | ~93 | Listas, tuplas, dicionários, lista/matriz de adjacência, `construir_grafo`, grafo não dirigido em km, imutabilidade e coerência com `rede_colonia.pdf` |
-| **03** | Exploração e Roteamento: BFS, DFS e Dijkstra | 1:15–1:55 | 40 s | ~93 | BFS por camadas, DFS em profundidade, conexões críticas em cópia da rede, Dijkstra em km (`armazenamento` → `medico`) e recálculo sob falha |
-| **04** | Modelagem Matemática & Otimização de Perdas | 1:55–2:30 | 35 s | ~84 | Separação km vs. kWh, unidade única (kWh), cálculo diferencial (derivada, candidatos internos e extremos do domínio), referência vs. otimizado |
-| **05** | Sustentabilidade (ESG), Prioridades & Governança | 2:30–3:05 | 35 s | ~80 | Ambiental (perdas, armazenamento, redundância), Social (prioridade menor primeiro; essenciais), Governança (revisão, registros, operador, simulação vs. propostas) |
-| **06** | Demonstração Real no Terminal (`python3 codigo_fonte.py`) | 3:05–4:05 | 60 s | ~112 | Execução real em Python 3.11 padrão: menu/rede, consulta de módulo, Dijkstra `armazenamento` → `medico` e cenário operacional em cópia da rede |
+| **03** | Exploração e Roteamento: BFS, DFS e Dijkstra | 1:15–1:55 | 40 s | ~98 | BFS por camadas, DFS em profundidade, conexões críticas em cópia da rede, Dijkstra em km (`armazenamento` → `medico`) e recálculo sob falha quando houver rota alternativa |
+| **04** | Modelagem Matemática & Otimização de Perdas | 1:55–2:30 | 35 s | ~84 | Separação km vs. kWh, unidade única (kWh), cálculo diferencial (derivada, candidatos internos e extremos do domínio), redução observada no modelo simulado (referência vs. otimizado) |
+| **05** | Sustentabilidade (ESG), Prioridades & Governança | 2:30–3:05 | 35 s | ~92 | Ambiental (perdas, armazenamento, redundância), Social (prioridade menor primeiro; priorização de essenciais e alerta quando faltar cobertura), Governança (procedimentos propostos, simulação vs. propostas) |
+| **06** | Demonstração Real no Terminal (`python3 codigo_fonte.py`) | 3:05–4:05 | 60 s | ~120 | Execução real em Python 3.11 padrão: menu/rede, consulta de módulo, Dijkstra `armazenamento` → `medico` (rota e distância no terminal + comparação em gráfico separado) e cenário operacional em cópia da rede |
 | **07** | Fechamento & Consistência da Entrega | 4:05–4:20 | 15 s | ~30 | Síntese arquitetural em uma ideia central e encerramento do Grupo 34 |
-| **Total** | | **0:00–4:20** | **260 s (4m20)** | **~571** | **Ritmo médio ~139 palavras/min + ~14 s de pausas de leitura de terminal e fechamento** |
+| **Total** | | **0:00–4:20** | **260 s (4m20)** | **~599** | **Ritmo médio ~145 palavras/min + ~12 s de pausas de leitura de terminal e fechamento** |
 
 ---
 
@@ -65,7 +66,7 @@
 - **Áudio:** Voz principal limpa + cama musical sutil entrando no primeiro compasso forte (~0,14 sob a voz, se houver trilha aprovada) + *soft pop* discreto no surgimento dos módulos essenciais.
 
 **Fala pronta (Guilherme):**
-> "Olá! Somos o Grupo 34 e apresentamos o SIGIC, o Sistema Integrado de Gestão da Infraestrutura da colônia Aurora Siger, feito em Python padrão para a Fase 4 da FIAP.
+> "Olá! Somos o Grupo 34 e apresentamos o SIGIC — o Sistema Inteligente de Gerenciamento da Infraestrutura da Colônia — desenvolvido para a Aurora Siger em Python padrão na Fase 4 da FIAP.
 > A colônia opera sobre oito módulos fixos: habitação, controle, armazenamento de energia, agricultura, laboratório, comunicação, suporte médico e produção de oxigênio.
 > Como uma smart grid, o SIGIC integra armazenamento, monitoramento, reconfiguração de rotas e prioridade de atendimento para manter a colônia viva mesmo sob falha ou escassez."
 
@@ -106,13 +107,13 @@
 > A BFS explora a rede em camadas a partir do armazenamento, revelando o alcance por proximidade.
 > A DFS avança em profundidade para inspecionar ramos e conectividade.
 > Removendo uma conexão por vez em uma cópia da rede, identificamos ligações críticas: aquelas capazes de isolar módulos, destacando impacto nos essenciais.
-> Já o algoritmo de Dijkstra calcula o caminho mínimo ponderado em quilômetros — como do armazenamento ao suporte médico — reconstrói a rota e recalcula um desvio sempre que uma conexão falha, mantendo a rede nominal intacta."
+> Já o algoritmo de Dijkstra calcula o caminho mínimo ponderado em quilômetros — como do armazenamento ao suporte médico — reconstrói a rota e, quando uma conexão falha, recalcula o desvio sempre que existir rota alternativa, mantendo a rede nominal intacta."
 
 **Notas de tela (HyperFrames):**
 - `1:15–1:25`: **BFS** — anéis de distância em saltos partindo de `armazenamento`.
 - `1:25–1:32`: **DFS** — traçado contínuo por ramo com registro de visitados.
-- `1:32–1:42`: **Conexões críticas** — a malha se duplica visualmente com selo `Cópia de cenário`; uma ligação é removida temporariamente sem alterar a rede nominal, destacando eventuais módulos isolados (conforme saída real de `#3`).
-- `1:42–1:55`: **Dijkstra** — rota luminosa ligando `armazenamento` → `medico` com soma de custo em `km` (valores preenchidos apenas após `#4` fechar a topologia) e indicação de desvio sob falha.
+- `1:32–1:42`: **Conexões críticas** — a malha se duplica visualmente com selo `Cópia de cenário`; uma ligação é removida temporariamente sem alterar a rede nominal, destacando eventuais módulos isolados (gancho concreto a conferir na versão integrada de `#3`/`#2`: remoção de ligação crítica isolando módulo essencial de suporte à vida, como `oxigenio`).
+- `1:42–1:55`: **Dijkstra** — rota luminosa ligando `armazenamento` → `medico` com soma de custo em `km` (valores preenchidos apenas a partir da versão integrada de `#4`/`#1`) e indicação de desvio sob falha quando houver rota alternativa (ou sinalização de destino inalcançável em caso de isolamento).
 
 ---
 
@@ -126,12 +127,12 @@
 > "Um ponto essencial da nossa modelagem é separar dois indicadores: o menor caminho em quilômetros do Dijkstra e a minimização de perdas energéticas.
 > No modelo energético, demanda, energia fornecida e perdas usam sempre quilowatt-hora por intervalo, sem misturar unidades.
 > Com dados sintéticos didáticos e hipóteses explícitas, aplicamos cálculo diferencial: derivamos a função de perda e avaliamos candidatos internos e extremos do domínio físico.
-> Assim, comparamos o cenário de referência com o otimizado, provando de forma reproduzível como redistribuir energia reduz desperdícios na Aurora Siger."
+> Assim, comparamos o cenário de referência com o otimizado e observamos, no modelo simulado, a redução de perdas na distribuição de energia."
 
 **Notas de tela (HyperFrames):**
 - `1:55–2:04`: Cartão comparativo direto em dois blocos: **Distância mínima (`km`) ≠ Menor perda energética (`kWh`)**.
 - `2:04–2:13`: Faixa de consistência de unidades: `Demanda (kWh)` · `Fornecimento (kWh)` · `Perda (kWh)` + aviso discreto `Dados sintéticos didáticos`.
-- `2:13–2:30`: Curva real da função de perda definida em `#5` (fórmula e valores preenchidos exatamente da entrega de `#5`), marcando derivada zero (`dP/dx = 0`), checagem dos extremos do domínio e barra comparativa *Referência vs. Otimizado*.
+- `2:13–2:30`: Curva real da função de perda definida em `#5` (fórmula e valores preenchidos exatamente da versão integrada), marcando derivada zero (`dP/dx = 0`), checagem dos extremos do domínio e barra comparativa *Referência vs. Otimizado* com selo `Redução observada no modelo simulado`.
 
 ---
 
@@ -143,14 +144,14 @@
 
 **Fala pronta (Guilherme):**
 > "Toda essa engenharia se conecta diretamente à sustentabilidade e à governança da colônia.
-> No aspecto ambiental, reduzir perdas, preservar o armazenamento e planejar redundância evitam desperdício energético.
-> No social, prioridade numérica menor é atendida primeiro: em escassez ou falha, protegemos os módulos essenciais — habitação, suporte médico, oxigênio e controle conforme os dados.
-> E na governança, estabelecemos revisão periódica de prioridades, registro dos motivos de decisão, gatilhos de intervenção humana e distinção transparente entre resultados simulados e melhorias futuras."
+> No aspecto ambiental, reduzir perdas, preservar o armazenamento e planejar redundância orientam o combate ao desperdício energético.
+> No social, prioridade numérica menor é atendida primeiro: em escassez ou falha, o sistema prioriza os módulos essenciais — habitação, suporte médico, oxigênio e controle conforme os dados — e gera alerta quando faltar cobertura.
+> Na governança, propomos procedimentos de revisão periódica de prioridades, registro dos motivos de decisão e gatilhos de intervenção humana, distinguindo com transparência o que o sistema simula do que são melhorias propostas."
 
 **Notas de tela (HyperFrames):**
 - `2:30–2:40`: **E — Ambiental:** `Redução de perdas (kWh)` · `Uso responsável do armazenamento` · `Redundância planejada`.
-- `2:40–2:52`: **S — Social & Prioridades:** selo claro `Prioridade menor = atendida primeiro` com destaque nos módulos essenciais (`habitat`, `medico`, `oxigenio`, e `controle` conforme os dados de `#2`/`#7`).
-- `2:52–3:05`: **G — Governança:** quatro marcadores objetivos (`Revisão de prioridades`, `Registro de decisão`, `Intervenção do operador`, `Simulado ≠ Proposta futura`), alinhados ao texto final de `#7`.
+- `2:40–2:52`: **S — Social & Prioridades:** selo claro `Prioridade menor = atendida primeiro` · `Prioriza módulos essenciais` (`habitat`, `medico`, `oxigenio`, e `controle` conforme os dados de `#2`/`#7`) · `Alerta se faltar cobertura`.
+- `2:52–3:05`: **G — Governança (procedimentos propostos):** quatro marcadores objetivos (`Revisão de prioridades`, `Registro de decisão`, `Intervenção do operador`, `Simulado ≠ Proposta`), alinhados ao texto final de `#7`.
 
 ---
 
@@ -173,11 +174,11 @@
   *(Pausa de 1,5 s — tela mostra a consulta real de um módulo, ex.: `medico` ou `armazenamento`, com destaque nos campos reais)*
 
 - **6C — Dijkstra: `armazenamento` → `medico` (`3:29–3:46` · 17 s):**
-  > "Em seguida, rodamos Dijkstra do armazenamento até o suporte médico. O terminal exibe a rota reconstruída, a distância total em quilômetros e a comparação de custo frente a outra rota válida."
-  *(Pausa de 2 s — tela mostra a saída real de `#4`; a barra-elo do grafo no topo acende exatamente os nós retornados pelo código)*
+  > "Em seguida, rodamos Dijkstra do armazenamento até o suporte médico. O terminal exibe a rota reconstruída e a distância total em quilômetros; ao lado, no gráfico, comparamos esse custo frente a outra rota válida da mesma malha."
+  *(Pausa de 2 s — terminal exibe a saída real da opção 4: apenas a rota reconstruída e a distância total em `km`; em painel/gráfico separado no HyperFrames, fora do texto do terminal, mostramos a comparação de custo frente a outra rota válida da mesma versão integrada da malha, enquanto a barra-elo do grafo no topo acende os nós retornados pelo código)*
 
 - **6D — Cenário Operacional (`3:46–4:05` · 19 s):**
-  > "Por fim, executamos um cenário operacional em cópia da rede: o sistema recalcula desvios sob falha ou aplica prioridades sob escassez — exibindo demanda, perdas em quilowatt-hora e alertas essenciais — preservando intacta a topologia nominal."
+  > "Por fim, executamos um cenário operacional em cópia da rede: o sistema recalcula desvios quando há rota alternativa ou aplica prioridades sob escassez — exibindo demanda, perdas em quilowatt-hora e alertas quando faltar cobertura essencial — preservando intacta a topologia nominal."
   *(Pausa de 2 s — tela mostra a execução real de `#8`, com destaque na nova rota/prioridades/alerta e confirmação de que a rede nominal segue inalterada)*
 
 > **Opcional (não obrigatório):** se, após o fechamento de `#1`, `#4` e `#8`, Guilherme quiser gravar 1 frase curta em off (8–10 s) citando o valor exato de km ou kWh que apareceu na tela, podemos encaixar no Bloco 06C/6D. **Porém o roteiro acima já funciona completo de ponta a ponta sem nenhum retake**, porque o próprio terminal real + os callouts sincronizados exibem os números exatos da entrega.
@@ -246,7 +247,7 @@ Para que o Bloco 06 fique cristalino em 1080p mesmo em telas menores:
 3. **Sequência exata de gravação (30 fps, sem cortes bruscos, esperando 2 s após cada saída):**
    - **Tomada T1 — Menu e visualização da rede:** executar `python3 codigo_fonte.py`, aguardar o menu aparecer, abrir a visualização da rede nominal e aguardar 2 s.
    - **Tomada T2 — Consulta de módulo:** consultar um módulo por ID (preferencialmente `medico` ou `armazenamento`) e aguardar 2 s para leitura dos atributos e vizinhos.
-   - **Tomada T3 — Caminho mínimo (Dijkstra):** calcular a rota `armazenamento` → `medico`, exibindo caminho reconstruído, custo em `km` e comparação com rota alternativa (conforme `#4`), aguardando 2,5 s.
+   - **Tomada T3 — Caminho mínimo (Dijkstra):** acionar a opção 4 do menu para calcular `armazenamento` → `medico`, registrando a saída real do terminal (rota reconstruída e distância total em `km`) e aguardando 2,5 s. A comparação com outra rota válida da mesma malha entra em gráfico separado no HyperFrames (não no texto do terminal, pois a opção 4 imprime apenas uma rota).
    - **Tomada T4 — Cenário operacional:** executar o cenário de falha/manutenção ou escassez de energia (`#8`), mostrando nova rota ou atendimento por prioridade, demanda/energia/perdas em `kWh`, alerta de carga essencial e confirmação de que a topologia nominal não foi alterada, aguardando 2,5 s.
 4. **Conferência obrigatória:** registrar o **hash de commit** da versão do código usada na captura para garantir que `codigo_fonte.py`, `rede_colonia.pdf` e o vídeo pertençam exatamente à mesma versão entregue em `#10`.
 
