@@ -22,4 +22,10 @@ Opção: x
 Opção inválida. Escolha uma opção do menu.
 ```
 
-As saídas reais da rede serão registradas após executar o sistema integrado.
+Também foi testada uma composição temporária dos heads de dados `3cd5064`, exploração `90f5548` e rotas `779f130`, com substituto temporário que impede simular. Nela, a consulta de `medico` mostrou `Suporte médico` e prioridade `1`; a opção 4 retornou:
+
+```text
+Rota: armazenamento -> controle -> medico | distância: 3 km
+```
+
+A opção 3 mostrou `controle — oxigenio: oxigenio (essencial)`. Essa verificação parcial não inclui a implementação real de cenários nem confirma a entrega integrada.
