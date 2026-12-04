@@ -4,7 +4,7 @@ Documentação de apoio da Issue #6 (`Produzir o mapa ponderado da colônia em P
 
 ## Fonte única de dados (sem duplicação)
 
-O gerador [`scripts/gerar_mapa.py`](../scripts/gerar_mapa.py) não replica `MODULOS` nem `ARESTAS`. Ele consome diretamente `arquivos_auxiliares/dados.py` publicado no PR de Davi para a Issue #2 (branch `fase4/daviconinck/02-dados`, commit `71edcd4b49b215dcb8c8aa5040f4fa31891faa65`).
+O gerador [`scripts/gerar_mapa.py`](../scripts/gerar_mapa.py) não replica `MODULOS` nem `ARESTAS`. Ele consome diretamente `arquivos_auxiliares/dados.py` publicado no PR #21 de Davi para a Issue #2 (branch `fase4/daviconinck/02-dados`, commit `71edcd4b49b215dcb8c8aa5040f4fa31891faa65`, já integrado em `main`).
 
 - **Execução após integração de #2 em `main`:**
   ```bash
@@ -53,10 +53,10 @@ A malha nominal da Aurora Siger é um **grafo não dirigido** (conexões bidirec
 | Hub de armazenamento | `armazenamento` (150,0 kWh; total 172,0 kWh) | Destacado em âmbar como reserva central |
 | Conexões (`ARESTAS`) | 8 arestas não dirigidas, soma `14,0 km` | 8/8 presentes sem setas com pesos exatos em `km` |
 | Rotas `armazenamento` -> `medico` | Mínima `3,0 km`; alternativa `5,0 km` | Ambas destacadas no mapa e no texto explicativo |
-| Inspeção visual | Renderização das páginas 1 e 2 conferida | Legível, sem sobreposições ou cortes de texto |
+| Inspeção visual | Renderização via `pdftoppm` das páginas 1 e 2 conferida após revisão visual | Legível, sem sobreposições entre IDs/badges ou cabeçalho/status, sem cortes de texto |
 
-## Ordem de integração recomendada
+## Histórico de integração e verificação
 
-1. Integrar primeiro o PR da Issue #2 (`PR #13`, commit de dados `71edcd4b49b215dcb8c8aa5040f4fa31891faa65`), que introduz `arquivos_auxiliares/dados.py`.
-2. Integrar em seguida este PR da Issue #6 (`scripts/gerar_mapa.py`, `rede_colonia.pdf`, `docs/mapa.md`), que não inclui mudanças de #2.
-3. Após o merge de ambos, confirmar correspondência direta na branch integrada com `python3 scripts/gerar_mapa.py --verificar rede_colonia.pdf`.
+1. Issue #2 (`PR #21`, commit de dados `71edcd4b49b215dcb8c8aa5040f4fa31891faa65`) integrada em `main`, fornecendo `arquivos_auxiliares/dados.py`.
+2. Issue #6 (`PR #29`, commit `0b91cf542b444aea044d050c8c20524c6642b5c3`) integrada em `main`, seguida da revisão visual da Página 1 (alargamento dos cartões para `132 pt`, ajuste tipográfico de ID/badge e título de `armazenamento`, além do texto `"isola módulos"` na legenda).
+3. Em qualquer atualização dos dados, confirmar correspondência direta na branch integrada com `python3 scripts/gerar_mapa.py --verificar rede_colonia.pdf`.
