@@ -1,93 +1,61 @@
-# Falas Prontas para Gravação — Vídeo SIGIC (Aurora Siger)
+# SIGIC · Roteiro final para gravação
 
-- **Apresentação:** Guilherme (`bkampdev`) · **Grupo 34** · FIAP PBL — Fase 4
-- **Versão técnica validada (`main`):** `df353507f1d80d2f6e574f73f5fda78a814f883b`
-- **Duração alvo:** **4m20s** *(limite máximo obrigatório: 5m00s · ~602 palavras)*
-- **Formato:** 16:9 · 1080p · 30 fps · **2 segundos de silêncio** antes de iniciar e ao encerrar cada bloco · pausa calma de **1 a 2 segundos** entre blocos
-- **Roteiro técnico completo:** [`docs/video/roteiro.md`](roteiro.md)
+Grupo 34 · FIAP PBL Fase 4
 
----
+**Câmera:** horizontal, 1080p a 30 fps se disponível. Grave as falas em uma tomada contínua ou de 01 a 07, com dois segundos de silêncio antes e depois de cada bloco. No bloco 06, faça uma pausa entre as falas A a E para encaixar o terminal.
 
-## Bloco 01 — Abertura e Infraestrutura *(0:00–0:30)*
+**Referência técnica:** execução real do SIGIC na `main`, commit `df353507f1d80d2f6e574f73f5fda78a814f883b`. As indicações em itálico são para a edição.
 
-> Olá! Somos o Grupo 34 e apresentamos o SIGIC — o Sistema Inteligente de Gerenciamento da Infraestrutura da Colônia — feito em Python padrão para a Aurora Siger na Fase 4 da FIAP.
->
-> A colônia tem oito módulos fixos: habitação, controle, armazenamento de energia, agricultura, laboratório, comunicação, suporte médico e produção de oxigênio.
->
-> Como uma smart grid, o SIGIC integra armazenamento, monitoramento, reconfiguração de rotas e prioridades sob falha ou escassez.
+## 01 · A Aurora Siger
 
----
+Olá! Somos o Grupo 34. Nosso projeto é o SIGIC, Sistema Inteligente de Gerenciamento da Infraestrutura da Colônia, desenvolvido em Python para a Fase 4 da FIAP.
 
-## Bloco 02 — Estruturas de Dados e Grafo *(0:30–1:05)*
+A Aurora Siger tem oito módulos: habitação, centro de controle, armazenamento de energia, agricultura, laboratório, comunicação, suporte médico e produção de oxigênio. Simulamos como esses módulos se conectam e como a distribuição de energia muda quando uma ligação falha ou a energia fica escassa.
 
-> Usando só a biblioteca padrão do Python, listas guardam coleções, tuplas registram dados fixos e dicionários consultam cada módulo pelo ID.
->
-> A malha nominal é um grafo não dirigido com oito conexões somando quatorze quilômetros, com peso único não negativo igual à distância em quilômetros.
->
-> Da mesma base derivamos a lista de adjacência — por `construir_grafo` — e a matriz de adjacência.
->
-> Todas as funções preservam a entrada original, mantendo o código coerente com o mapa em PDF.
+## 02 · Grafo e estruturas de dados
 
----
+Cada módulo é um vértice do grafo. As oito ligações são bidirecionais, e o peso de cada uma é sua distância em quilômetros. Os quatro módulos do núcleo formam um anel, que oferece dois caminhos entre o armazenamento e o suporte médico.
 
-## Bloco 03 — Exploração e Roteamento: BFS, DFS e Dijkstra *(1:05–1:42)*
+Em Python, guardamos as conexões em uma lista de tuplas. Cada tupla reúne dois módulos e a distância entre eles. Os dicionários organizam os atributos e as adjacências por identificador. Da mesma base, geramos a matriz de adjacência para consultar as ligações entre pares de módulos.
 
-> Sobre essa malha, aplicamos três algoritmos.
->
-> A BFS percorre a rede em camadas a partir do armazenamento; a DFS avança em profundidade para inspecionar ramos e conectividade.
->
-> Removendo uma ligação por vez em uma cópia da rede, detectamos quatro conexões críticas — com destaque para `controle–oxigênio`, única ponte que isola um módulo essencial.
->
-> Já Dijkstra calcula o menor caminho em quilômetros: do armazenamento ao suporte médico, são três quilômetros via controle, desviando para cinco quilômetros via habitação sob falha, sem alterar a rede nominal.
+## 03 · Buscas e caminhos mínimos
 
----
+A busca em largura, ou BFS, visita os módulos por camadas. A busca em profundidade, ou DFS, percorre um ramo antes de voltar e explorar outro.
 
-## Bloco 04 — Modelagem Matemática e Perdas *(1:42–2:18)*
+Para achar conexões críticas, retiramos uma ligação por vez em uma cópia da rede e verificamos quais módulos deixam de ser alcançáveis. Encontramos quatro conexões críticas. Se a ligação do centro de controle com a produção de oxigênio cair, o oxigênio fica isolado do armazenamento.
 
-> Nossa modelagem separa dois indicadores: Dijkstra minimiza distância em quilômetros, enquanto o modelo energético estima perdas em quilowatt-hora por intervalo sobre a energia já alocada.
->
-> Com dados sintéticos e coeficientes hipotéticos, derivamos a função de perda entre duas rotas independentes e avaliamos o ponto crítico e os extremos do domínio físico.
->
-> Nos oitenta quilowatt-hora da operação nominal, a divisão ótima reduz a perda estimada de oito para sete vírgula sessenta e oito quilowatt-hora — economia ilustrativa de quatro por cento no modelo simulado.
+Já o algoritmo de Dijkstra usa os pesos das ligações para encontrar a rota de menor distância.
 
----
+## 04 · Perdas de energia
 
-## Bloco 05 — Sustentabilidade (ESG), Prioridades e Governança *(2:18–2:54)*
+No modelo energético, dividimos uma quantidade de energia entre duas rotas disponíveis. A perda total é a soma das perdas quadráticas nas duas rotas. Aplicamos a derivada e comparamos o ponto de mínimo com os limites de capacidade.
 
-> Essa engenharia se liga diretamente à sustentabilidade e à governança.
->
-> No pilar ambiental, reduzir perdas estimadas, preservar o armazenamento central e planejar redundância combatem o desperdício.
->
-> No social, prioridade numérica menor é atendida primeiro: os quatro módulos essenciais — habitação, suporte médico, oxigênio e controle — somam cinquenta dos oitenta quilowatt-hora e têm precedência, com alerta crítico quando falta cobertura.
->
-> Na governança, propomos revisão de prioridades, registro dos motivos de decisão e intervenção humana obrigatória, separando o que é simulado do que são propostas.
+No cenário nominal, a distribuição de oitenta quilowatts-hora em partes iguais teria uma perda estimada de oito. Ao dividir em quarenta e oito e trinta e dois, a estimativa cai para sete vírgula sessenta e oito quilowatts-hora. Essa redução é um resultado da simulação, com coeficientes hipotéticos.
+
+*Em tela: L(x) = a·x² + b·(D − x)². D = 80 kWh, a = 0,002/kWh e b = 0,003/kWh. Exibir 8,00 → 7,68 kWh.*
+
+## 05 · Sustentabilidade e governança
+
+Reduzir perdas ajuda a aproveitar a energia armazenada. A análise de conexões críticas também orienta a expansão. Uma segunda ligação para a produção de oxigênio reduziria sua dependência do centro de controle.
+
+Em escassez, o sistema prioriza os módulos essenciais e sinaliza quando a energia não cobre uma dessas cargas. Propomos que o operador revise os alertas, registre o motivo das decisões e acione o plano de contingência quando houver risco ao suporte à vida.
+
+## 06 · Demonstração no terminal
+
+**A.** Aqui está o SIGIC rodando em Python. No menu, podemos visualizar a rede e a matriz de adjacência.
+
+**B.** Ao consultar o suporte médico, vemos que ele consome nove quilowatts-hora por intervalo e tem prioridade um.
+
+**C.** Na opção de conectividade, aparecem a BFS, a DFS e as quatro conexões críticas. Essa ligação aqui, entre controle e oxigênio, isola um módulo essencial se for interrompida.
+
+**D.** Do armazenamento até o suporte médico, Dijkstra encontra três quilômetros via centro de controle. Na simulação de falha dessa ligação com o suporte médico, a rota alternativa passa pela habitação e mede cinco quilômetros.
+
+**E.** Agora simulamos escassez, com quarenta quilowatts-hora disponíveis e uma demanda de oitenta. A produção de oxigênio continua conectada, mas fica sem cobertura energética. É isso que o alerta crítico mostra na tela.
+
+## 07 · Fechamento
+
+Com o SIGIC, conseguimos ver onde a rede tem redundância, onde uma falha pode isolar um módulo e quais decisões de energia exigem intervenção. Obrigado por assistir à apresentação do Grupo 34!
 
 ---
 
-## Bloco 06 — Demonstração Real no Terminal *(2:54–4:05)*
-
-*(Fazer uma pausa calma de ~1,5 segundo entre 6A, 6B, 6C e 6D.)*
-
-### 6A — Execução e Rede *(2:54–3:07)*
-
-> Agora vemos o SIGIC rodando com `python3 codigo_fonte.py`. A opção um exibe os oito módulos, as oito conexões em quilômetros — mostrando os vizinhos diretos de cada ponto — e a matriz de adjacência.
-
-### 6B — Consulta de Módulo *(3:07–3:19)*
-
-> Na opção dois, consultamos o módulo `medico` pelo ID. A tela exibe seus atributos: nome, consumo de nove quilowatt-hora, prioridade um, capacidade local, comunicação, status ativo e classificação como essencial.
-
-### 6C — Dijkstra: `armazenamento` → `medico` *(3:19–3:34)*
-
-> Na opção quatro, rodamos Dijkstra do armazenamento ao suporte médico. O terminal exibe a rota nominal via controle com três quilômetros; ao lado, comparamos com a alternativa de cinco quilômetros.
-
-### 6D — Cenários: Falha e Escassez *(3:34–4:05)*
-
-> Por fim, na opção cinco, simulamos falha e escassez em cópia da rede. Na falha de `controle–medico`, o sistema desvia por habitação em cinco quilômetros, com perda estimada de dezenove vírgula dois quilowatt-hora. Na escassez, com quarenta quilowatt-hora disponíveis para oitenta de demanda, controle, habitação e médico recebem trinta e cinco quilowatt-hora; o oxigênio segue conectado, mas gera alerta crítico por falta de cobertura energética, suspendendo quatro cargas não essenciais enquanto a rota nominal de três quilômetros segue intacta.
-
----
-
-## Bloco 07 — Fechamento *(4:05–4:20)*
-
-> Assim, o SIGIC une grafo, algoritmos, otimização energética e governança em uma base verificável — integrando código, mapa e simulações.
->
-> Muito obrigado por assistir à apresentação do Grupo 34!
+A edição inclui a captura real do terminal e o mapa da rede. Grave apenas as falas com a câmera.
