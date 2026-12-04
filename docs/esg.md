@@ -1,7 +1,7 @@
 # Sustentabilidade, Prioridades de Suporte à Vida e Governança (ESG) — SIGIC / Aurora Siger
 
 **Referência:** Issue `#7` (Enunciado 1.6 e 2.1) · Grupo 34 — Colônia Aurora Siger.  
-**Escopo:** Relacionar as decisões ambientais (E), sociais (S) e de governança (G) a resultados observáveis do Sistema Integrado de Gestão de Infraestrutura Crítica (SIGIC), distinguindo explicitamente o que é **resultado simulado/verificado no código** do que são **melhorias operacionais ou de engenharia propostas**.
+**Escopo:** Relacionar as decisões ambientais (E), sociais (S) e de governança (G) a resultados observáveis do Sistema Inteligente de Gerenciamento da Infraestrutura da Colônia (SIGIC), distinguindo explicitamente o que é **resultado simulado/verificado no código** do que são **melhorias operacionais ou de engenharia propostas**.
 
 > **Aviso de escopo didático:** Todos os parâmetros de consumo, capacidade de armazenamento, distâncias e coeficientes de perda utilizados no SIGIC são **dados sintéticos e didáticos**, construídos para demonstrar algoritmos de grafos, otimização de perdas e tomada de decisão em smart grid. Eles **não representam medições físicas reais** nem comprovam viabilidade elétrica ou econômica de uma colônia real.
 
