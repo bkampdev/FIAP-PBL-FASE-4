@@ -72,7 +72,7 @@ Para o caso-base paramétrico documentado em `#5` (`D = 100,0 kWh`, `a = 0,002 /
 | Rota única A (100% no menor caminho em km) | 100,0 | 0,0 | 20,0 | 80,0 | +8,0 kWh de perda (+66,7%); mostra que Dijkstra ≠ perda mínima |
 | Rota única B (100% na alternativa — falha de A) | 0,0 | 100,0 | 30,0 | 70,0 | +18,0 kWh de perda (+150,0%); mostra o custo energético da perda de redundância |
 
-Aplicado na simulação integrada de cenários (`#8`, `d6301eb`) sobre a **energia efetivamente alocada** em cada cenário da colônia (com os mesmos coeficientes sintéticos `a = 0,002/kWh` e `b = 0,003/kWh`), o modelo reproduz o mesmo ganho relativo de **4,0%** sobre a referência 50/50 sempre que as duas rotas estão ativas:
+Aplicado na simulação integrada de cenários (`#8`, `d6301eb`) sobre a **energia efetivamente alocada** em cada cenário da colônia (com os mesmos coeficientes sintéticos `a = 0,002/kWh` e `b = 0,003/kWh`), o modelo reproduz o mesmo ganho relativo de **4,0%** sobre a referência 50/50 nos cenários abaixo, em que ambas as rotas estão ativas e a divisão ótima de 60/40 é viável:
 
 - **Nominal (`80,0 kWh` alocados, divisão `48,0 / 32,0 kWh`):** perda ilustrativa de **7,68 kWh** vs **8,0 kWh** na referência 50/50 (**economia de 0,32 kWh**; eficiência ilustrativa de **90,4%** vs 90,0%).
 - **Falha `controle–medico` (`80,0 kWh` concentrados na rota B):** perda ilustrativa sobe para **19,2 kWh** (+150% frente ao nominal; eficiência ilustrativa cai para **76,0%**).
