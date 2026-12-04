@@ -123,8 +123,8 @@ SEMANTIC_POSITIONS: dict[str, tuple[float, float]] = {
     "habitat": (428.0, 326.0),
     "comunicacao": (96.0, 162.0),
     "medico": (308.0, 174.0),
-    "agricultura": (524.0, 232.0),
-    "laboratorio": (524.0, 114.0),
+    "agricultura": (520.0, 228.0),
+    "laboratorio": (520.0, 112.0),
 }
 
 SHORT_LABELS: dict[str, str] = {
@@ -762,7 +762,7 @@ def desenhar_pagina_1(
         page.text(mx, my - 2.6, label, font="F2", size=7.8, color=pill_text, align="center")
 
     # 3. Cartões dos módulos (vértices)
-    card_w = 122.0
+    card_w = 132.0
     card_h = 54.0
     hub_id = analise["hub_armazenamento"]
     for mid, dados in modulos.items():
@@ -779,23 +779,33 @@ def desenhar_pagina_1(
         page.rounded_rect(x0 + 1.0, y0 + card_h - 17.5, card_w - 2.0, 16.5, 4.5, fill=tint)
         page.line(x0 + 1.0, y0 + card_h - 17.5, x0 + card_w - 1.0, y0 + card_h - 17.5, COLORS["slate_200"], width=0.6)
 
-        # Nome de exibição ajustado ao cartão
+        # Nome de exibição ajustado ao cartão (com folga segura até o indicador de status)
         nome = str(dados["nome"])
-        nome_size = 7.9 if text_width(nome, "F2", 7.9) <= card_w - 18.0 else 7.1
+        max_nome_w = card_w - 30.0
+        nome_size = 7.9 if text_width(nome, "F2", 7.9) <= max_nome_w else 7.0
         page.text(x0 + 6.5, y0 + card_h - 12.2, nome, font="F2", size=nome_size, color=COLORS["navy"])
 
         # Indicador de status ativo
         status_color = COLORS["green_600"] if dados.get("status") == "ativo" else COLORS["rose_600"]
         page.circle(x0 + card_w - 8.5, y0 + card_h - 9.2, 3.0, fill=status_color)
 
-        # Linha intermediária: ID + Prioridade + Categoria
+        # Linha intermediária: ID + Prioridade + Categoria (com separação garantida)
         prio = f"P{dados['prioridade']}"
-        page.text(x0 + 6.5, y0 + 24.5, f"ID: {mid}", font="F3", size=6.7, color=COLORS["slate_600"])
-
         badge_txt = f"{prio} · {categoria}"
-        bw = text_width(badge_txt, "F2", 6.2) + 7.0
-        page.rounded_rect(x0 + card_w - bw - 5.5, y0 + 22.0, bw, 10.5, 3.0, fill=accent)
-        page.text(x0 + card_w - bw / 2.0 - 5.5, y0 + 25.0, badge_txt, font="F2", size=6.2, color=COLORS["white"], align="center")
+        badge_size = 5.9
+        bw = text_width(badge_txt, "F2", badge_size) * 1.08 + 7.5
+        badge_x = x0 + card_w - bw - 5.5
+
+        id_txt = f"ID: {mid}"
+        id_size = 6.0
+        max_id_w = (badge_x - (x0 + 6.5)) - 6.0
+        id_w = text_width(id_txt, "F3", id_size)
+        if id_w > max_id_w > 0:
+            id_size = max(5.0, id_size * (max_id_w / id_w))
+        page.text(x0 + 6.5, y0 + 24.5, id_txt, font="F3", size=id_size, color=COLORS["slate_600"])
+
+        page.rounded_rect(badge_x, y0 + 22.0, bw, 10.5, 3.0, fill=accent)
+        page.text(badge_x + bw / 2.0, y0 + 25.1, badge_txt, font="F2", size=badge_size, color=COLORS["white"], align="center")
 
         # Linha inferior: Consumo e Capacidade de Armazenamento
         cons = fmt_num(dados["consumo_kwh"])
@@ -819,8 +829,9 @@ def desenhar_pagina_1(
     page.text(sx + 10.0, leg_y + leg_h - 14.2, "LEGENDA DO MAPA", font="F2", size=8.0, color=COLORS["navy"])
 
     y_cur = leg_y + leg_h - 34.0
+    hub_cap_txt = fmt_num(modulos[hub_id]["capacidade_kwh"])
     node_items = [
-        (COLORS["amber_600"], COLORS["amber_50"], "Armazenamento (hub central · 150,0 kWh)"),
+        (COLORS["amber_600"], COLORS["amber_50"], f"Armazenamento (hub central · {hub_cap_txt} kWh)"),
         (COLORS["rose_600"], COLORS["rose_50"], "Módulo Essencial (crítico · P1)"),
         (COLORS["blue_600"], COLORS["blue_50"], "Módulo Operacional (P2–P4)"),
     ]
@@ -835,7 +846,7 @@ def desenhar_pagina_1(
     edge_items = [
         (COLORS["sky_600"], 2.4, None, "Rota mínima (anel redundante)"),
         (COLORS["slate_600"], 2.0, None, "Rota alternativa (anel redundante)"),
-        (COLORS["orange_600"], 2.0, (4.5, 2.5), "Conexão crítica / ponte (isola nó)"),
+        (COLORS["orange_600"], 2.0, (4.5, 2.5), "Conexão crítica / ponte (isola módulos)"),
     ]
     for color_e, lw_e, dash_e, desc in edge_items:
         page.line(sx + 10.0, y_cur + 2.5, sx + 26.0, y_cur + 2.5, color_e, width=lw_e, dash=dash_e)
@@ -998,14 +1009,19 @@ def desenhar_pagina_2(
 
     # Linha de totais dos módulos
     page.rect(tx, y_row, tw, row_h, fill=COLORS["slate_100"], stroke=COLORS["slate_300"], line_width=0.8)
+    total_modulos = max(len(modulos), 1)
+    com_ativos = sum(1 for d in modulos.values() if d.get("comunicacao"))
+    com_pct = int(round(100.0 * com_ativos / total_modulos))
+    ativos_count = sum(1 for d in modulos.values() if d.get("status") == "ativo")
+    status_resumo = "Ativos" if ativos_count == len(modulos) else f"{ativos_count}/{len(modulos)} ativos"
     totais = [
         (f"{len(modulos)} módulos", "F2", COLORS["navy"]),
         (f"{len(analise['essenciais'])} essenciais ({fmt_num(analise['consumo_essenciais'])} kWh)", "F2", COLORS["rose_600"]),
         (f"{fmt_num(analise['consumo_total'])} kWh", "F2", COLORS["navy"]),
         (f"{fmt_num(analise['capacidade_total'])} kWh", "F2", COLORS["amber_600"]),
         ("P1–P4", "F2", COLORS["slate_600"]),
-        ("100% Sim", "F1", COLORS["slate_600"]),
-        ("Ativos", "F2", COLORS["green_600"]),
+        (f"{com_pct}% Sim", "F1", COLORS["slate_600"]),
+        (status_resumo, "F2", COLORS["green_600"] if ativos_count == len(modulos) else COLORS["rose_600"]),
         ("Rede nominal", "F1", COLORS["slate_600"]),
         (f"Soma={2 * len(arestas)}", "F1", COLORS["slate_600"]),
     ]
